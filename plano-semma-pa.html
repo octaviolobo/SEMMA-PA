@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SEMMA-PA — Plano de Demo (Sprint 7 Dias)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.6;
+    color: #1a1a2e;
+    background: #fff;
+    padding: 40px;
+    max-width: 960px;
+    margin: 0 auto;
+  }
+  /* ---- CAPA ---- */
+  .cover {
+    text-align: center;
+    padding: 60px 20px 40px;
+    border-bottom: 3px solid #16a34a;
+    margin-bottom: 40px;
+  }
+  .cover .badge {
+    display: inline-block;
+    background: #16a34a;
+    color: white;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .cover h1 {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.2;
+    margin-bottom: 8px;
+  }
+  .cover h2 {
+    font-size: 16px;
+    font-weight: 400;
+    color: #475569;
+    margin-bottom: 24px;
+  }
+  .cover .meta {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    font-size: 12px;
+    color: #64748b;
+  }
+  .cover .meta strong { color: #0f172a; display: block; font-size: 14px; }
+
+  /* ---- SEÇÕES ---- */
+  h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 36px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid #e2e8f0;
+  }
+  h3 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #16a34a;
+    margin: 20px 0 8px;
+  }
+  h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f172a;
+    margin: 16px 0 6px;
+  }
+  p { margin-bottom: 10px; }
+  ul, ol { margin-left: 20px; margin-bottom: 10px; }
+  li { margin-bottom: 4px; }
+
+  /* ---- TABELAS ---- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+    font-size: 12px;
+  }
+  th {
+    background: #0f172a;
+    color: white;
+    padding: 8px 12px;
+    text-align: left;
+    font-weight: 600;
+  }
+  td {
+    padding: 7px 12px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  tr:nth-child(even) td { background: #f8fafc; }
+  td strong { color: #0f172a; }
+
+  /* ---- CODE ---- */
+  code {
+    background: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    padding: 1px 5px;
+    border-radius: 3px;
+    font-family: 'Consolas', monospace;
+    font-size: 11px;
+    color: #0f172a;
+  }
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 16px;
+    border-radius: 6px;
+    font-family: 'Consolas', monospace;
+    font-size: 11px;
+    line-height: 1.5;
+    overflow-x: auto;
+    margin: 12px 0;
+  }
+
+  /* ---- CARDS / HIGHLIGHTS ---- */
+  .highlight {
+    background: #f0fdf4;
+    border-left: 4px solid #16a34a;
+    padding: 12px 16px;
+    border-radius: 0 6px 6px 0;
+    margin: 12px 0;
+    font-size: 12px;
+  }
+  .highlight strong { color: #15803d; }
+
+  .day-card {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-left: 4px solid #3b82f6;
+    border-radius: 0 6px 6px 0;
+    padding: 12px 16px;
+    margin: 10px 0;
+  }
+  .day-card .day-label {
+    font-weight: 700;
+    font-size: 12px;
+    color: #1d4ed8;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .scene-card {
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin: 10px 0;
+    page-break-inside: avoid;
+  }
+  .scene-card .scene-label {
+    font-weight: 700;
+    font-size: 11px;
+    color: #64748b;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .scene-card h4 { margin: 4px 0 8px; color: #0f172a; }
+  .scene-card .login-tag {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1e40af;
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .scene-card .impact {
+    background: #fef9c3;
+    border: 1px solid #fde047;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    color: #713f12;
+    margin-top: 8px;
+  }
+
+  /* ---- ARQUITETURA ---- */
+  .arch-box {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 20px;
+    border-radius: 8px;
+    font-family: 'Consolas', monospace;
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 16px 0;
+  }
+
+  /* ---- FASE CHIPS ---- */
+  .phases {
+    display: flex;
+    gap: 12px;
+    margin: 16px 0;
+    flex-wrap: wrap;
+  }
+  .phase-chip {
+    flex: 1;
+    min-width: 200px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 12px;
+    text-align: center;
+  }
+  .phase-chip .phase-num { font-size: 11px; color: #64748b; text-transform: uppercase; font-weight: 600; }
+  .phase-chip .phase-title { font-size: 15px; font-weight: 700; margin: 4px 0; }
+  .phase-chip .phase-time { font-size: 11px; color: #16a34a; font-weight: 600; }
+  .phase-chip.p1 { border-color: #16a34a; }
+  .phase-chip.p2 { border-color: #3b82f6; }
+  .phase-chip.p3 { border-color: #8b5cf6; }
+
+  /* ---- PRINT ---- */
+  @media print {
+    body { padding: 0; font-size: 11px; }
+    .cover { padding: 40px 20px 30px; }
+    h2 { page-break-before: auto; }
+    .scene-card, .day-card { page-break-inside: avoid; }
+    @page { margin: 20mm 15mm; size: A4; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<div class="cover">
+  <div class="badge">Documento de Planejamento</div>
+  <h1>Sistema de Gestão Ambiental<br>SEMMA — Parauapebas</h1>
+  <h2>Plano de Demo · Sprint 7 Dias</h2>
+  <div class="meta">
+    <div><strong>Data</strong>Março 2026</div>
+    <div><strong>Deadline</strong>7 dias</div>
+    <div><strong>Município</strong>Parauapebas – PA</div>
+    <div><strong>Órgão</strong>SEMMA</div>
+  </div>
+</div>
+
+<!-- CONTEXTO -->
+<h2>1. Contexto e Problema</h2>
+<p>Parauapebas já usa o <strong>Empresa Digital</strong> (<code>parauapebas.desenvolvecidade.com.br</code>) para receber pedidos de licença ambiental online. A plataforma cobre bem a <strong>entrada do processo</strong>: triagem de risco, protocolo digital, consulta de viabilidade e emissão automática para atividades de baixo risco.</p>
+<p><strong>O que o Empresa Digital não resolve:</strong></p>
+<ul>
+  <li>Não monitora condicionantes após a emissão da licença</li>
+  <li>Não alerta o técnico quando um prazo está vencendo</li>
+  <li>Não detecta descumprimento e não aciona o fiscal automaticamente</li>
+  <li>Não gera histórico de vistorias nem autos de infração</li>
+</ul>
+<div class="highlight">
+  <strong>Posicionamento do sistema SEMMA-PA:</strong> não substitui o Empresa Digital — <strong>começa onde ele termina</strong>. A licença é emitida → entra no SEMMA-PA → condicionantes são monitoradas continuamente → descumprimento aciona fiscalização em segundos, sem intervenção manual.
+</div>
+
+<!-- FLUXO -->
+<h2>2. Fluxo Completo do Sistema</h2>
+<table>
+  <tr><th>#</th><th>Etapa</th><th>Descrição</th><th>Responsável</th></tr>
+  <tr><td>1</td><td><strong>Protocolo</strong></td><td>Recebimento de documentos, upload, número automático</td><td>Analista de Protocolo</td></tr>
+  <tr><td>2</td><td><strong>Análise Técnica</strong></td><td>Checklist de conformidade, parecer, impactos</td><td>Técnico Ambiental</td></tr>
+  <tr><td>3</td><td><strong>Vistoria de Campo</strong></td><td>Visita presencial, fotos, laudo (offline PWA)</td><td>Fiscal</td></tr>
+  <tr><td>4</td><td><strong>Aprovação e Emissão</strong></td><td>Geração automática de LP/LI/LO/LAR/ASV em PDF</td><td>Gestor</td></tr>
+  <tr><td>5</td><td><strong>Monitoramento</strong></td><td>Alertas de condicionantes 15d antes + no vencimento</td><td>Sistema automático</td></tr>
+  <tr><td>6</td><td><strong>Fiscalização</strong></td><td>Auto de infração, multa, controle de área</td><td>Fiscal</td></tr>
+  <tr><td>7</td><td><strong>Fechamento</strong></td><td>Relatório final, arquivamento ou renovação</td><td>Gestor</td></tr>
+</table>
+
+<!-- STACK -->
+<h2>3. Stack Tecnológica</h2>
+<table>
+  <tr><th>Camada</th><th>Tecnologia</th><th>Justificativa</th></tr>
+  <tr><td>Backend</td><td><strong>NestJS + TypeScript</strong></td><td>Modular, escalável, scaffolding rápido</td></tr>
+  <tr><td>Banco de Dados</td><td><strong>PostgreSQL + Prisma ORM</strong></td><td>Relacional, migrations versionadas, type-safe</td></tr>
+  <tr><td>Frontend Web</td><td><strong>Next.js 14 + shadcn/ui</strong></td><td>SSR, rotas protegidas por papel, componentes prontos</td></tr>
+  <tr><td>Estilos</td><td><strong>Tailwind CSS</strong></td><td>Produtividade máxima, visual profissional</td></tr>
+  <tr><td>Autenticação</td><td><strong>NextAuth.js</strong></td><td>JWT, roles, login seguro em horas</td></tr>
+  <tr><td>Filas / Cron</td><td><strong>Bull + Redis</strong></td><td>Alertas agendados, verificação diária de condicionantes</td></tr>
+  <tr><td>E-mail</td><td><strong>Nodemailer + Mailtrap</strong></td><td>E-mails de alerta sem servidor de produção na demo</td></tr>
+  <tr><td>Push</td><td><strong>Web Push API (VAPID)</strong></td><td>Notificações no browser (desktop)</td></tr>
+  <tr><td>Arquivos</td><td><strong>Multer + disco local</strong></td><td>Simplicidade para demo; MinIO na produção</td></tr>
+  <tr><td>PDF Licenças</td><td><strong>@react-pdf/renderer</strong></td><td>Geração server-side de documentos oficiais</td></tr>
+  <tr><td>Relatórios</td><td><strong>exceljs</strong></td><td>Exportação XLSX para MP/SEMAS-PA</td></tr>
+  <tr><td>Infra</td><td><strong>docker-compose</strong></td><td>PG + Redis em 1 comando</td></tr>
+</table>
+
+<!-- ARQUITETURA -->
+<h2>4. Arquitetura do Sistema</h2>
+<div class="arch-box">
+┌──────────────────────────────────────────────────────────────┐
+│                      SEMMA-PA SYSTEM                         │
+│                                                              │
+│           ┌──────────────────┐                               │
+│           │   Web App        │                               │
+│           │   (Next.js 14)   │                               │
+│           └────────┬─────────┘                               │
+│                    │                                         │
+│                    │  REST API                               │
+│           ┌──────────▼──────────┐                            │
+│           │     NestJS API       │                           │
+│           │  ┌───────────────┐  │                            │
+│           │  │ /auth         │  │                            │
+│           │  │ /processos    │  │                            │
+│           │  │ /licencas     │  │                            │
+│           │  │ /vistoria     │  │                            │
+│           │  │ /condicionante│  │                            │
+│           │  │ /fiscalizacao │  │                            │
+│           │  │ /relatorios   │  │                            │
+│           │  └───────────────┘  │                            │
+│           └────┬──────┬──────┬──┘                            │
+│                │      │      │                               │
+│           ┌────▼──┐ ┌─▼───┐ ┌▼──────┐ ┌──────────────┐       │
+│           │  PG   │ │Redis│ │ Disco │ │ Nodemailer   │       │
+│           └───────┘ └─────┘ └───────┘ └──────────────┘       │
+│                                                              │
+│  Integrações:  → Empresa Digital (REST webhook)              │
+│                → SISLAM/SEMAS-PA (export XML)                │
+└──────────────────────────────────────────────────────────────┘
+</div>
+
+<!-- PAPEIS -->
+<h2>5. Papéis e Permissões</h2>
+<table>
+  <tr><th>Papel</th><th>Acesso</th></tr>
+  <tr><td><code>admin</code></td><td>Tudo + configurações + gestão de usuários</td></tr>
+  <tr><td><code>gestor</code></td><td>Dashboard completo, aprovações, relatórios, escalada</td></tr>
+  <tr><td><code>tecnico</code></td><td>Análise técnica, emissão de licenças, condicionantes</td></tr>
+  <tr><td><code>fiscal</code></td><td>Vistorias de campo, registro de laudos, autos de infração</td></tr>
+  <tr><td><code>protocolo</code></td><td>Recebimento, upload de documentos, novo processo</td></tr>
+</table>
+
+<!-- CRONOGRAMA -->
+<h2>6. Cronograma de 7 Dias</h2>
+
+<div class="day-card">
+  <div class="day-label">Dia 1 — Setup + Auth + Base</div>
+  <ul style="margin-top:8px">
+    <li>Monorepo: <code>apps/api</code> (NestJS) + <code>apps/web</code> (Next.js)</li>
+    <li><code>docker-compose up</code> → PostgreSQL + Redis</li>
+    <li>Prisma schema completo com todas as entidades</li>
+    <li>NextAuth com 5 papéis + layout base + sidebar</li>
+  </ul>
+</div>
+
+<div class="day-card">
+  <div class="day-label">Dia 2 — Protocolo + Documentos</div>
+  <ul style="margin-top:8px">
+    <li>Formulário de novo processo (empresa, CNPJ, tipo de licença)</li>
+    <li>Upload de documentos (Multer → <code>/uploads</code>)</li>
+    <li>Número automático: <strong>SEMMA-2026-XXXX</strong></li>
+    <li>Listagem com filtros + máquina de estados completa</li>
+  </ul>
+</div>
+
+<div class="day-card">
+  <div class="day-label">Dia 3 — Análise Técnica + Vistoria + Início do PDF</div>
+  <ul style="margin-top:8px">
+    <li>Checklist de conformidade (10 itens) + campo de parecer técnico</li>
+    <li>Tela de vistoria: upload de fotos (múltiplas), laudo, GPS via <code>navigator.geolocation</code></li>
+    <li>Histórico de vistorias vinculadas ao processo</li>
+    <li><em>Folga do PWA:</em> iniciar template react-pdf da LO (estrutura + cabeçalho)</li>
+  </ul>
+</div>
+
+<div class="day-card">
+  <div class="day-label">Dia 4 — Emissão de Licença + Condicionantes</div>
+  <ul style="margin-top:8px">
+    <li>PDF da LO via react-pdf: cabeçalho SEMMA, número, validade, QR code</li>
+    <li>Tela de condicionantes: prazo, responsável, timeline visual</li>
+    <li>Status: pendente / cumprida / vencida / descumprida</li>
+  </ul>
+</div>
+
+<div class="day-card" style="border-left-color:#16a34a">
+  <div class="day-label" style="color:#15803d">Dia 5 — Alertas + Escalada Automática ⭐</div>
+  <ul style="margin-top:8px">
+    <li>Cron Bull: verifica condicionantes diariamente</li>
+    <li>Alertas nos marcos: 15d / 7d / 1d antes do vencimento — 1 disparo por marco</li>
+    <li><strong>Escalada automática:</strong> condicionante descumprida → processo vai para Fiscalização + notifica fiscal</li>
+    <li>Endpoint <code>POST /api/cron/trigger</code> para demo ao vivo</li>
+  </ul>
+</div>
+
+<div class="day-card">
+  <div class="day-label">Dia 6 — Dashboard + Fiscalização + Relatório</div>
+  <ul style="margin-top:8px">
+    <li>Dashboard: cards (processos por status, condicionantes vencendo, alertas)</li>
+    <li>Fiscalização: fila de ocorrências + <strong>Ficha do Contribuinte por CNPJ</strong> (dados, débito total calculado, histórico de autos, licenças) + formulário de Auto de Infração com sugestão de valor por tipo+gravidade</li>
+    <li>Relatório: tabela filtrada + exportação XLSX (exceljs)</li>
+  </ul>
+</div>
+
+<div class="day-card">
+  <div class="day-label">Dia 7 — Polish + Ensaio da Demo</div>
+  <ul style="margin-top:8px">
+    <li>Seed com 10 processos realistas, 4 com condicionantes vencendo, 2 descumpridas</li>
+    <li>Testar os 5 cenários do início ao fim + abertura comparativa com Empresa Digital</li>
+    <li>Deixar Mailtrap aberto e pronto para o disparo ao vivo do cron</li>
+    <li>Deploy local ou ngrok para apresentação remota</li>
+  </ul>
+</div>
+
+<!-- SCRIPT DEMO -->
+<h2>7. Script da Demo (~25 minutos)</h2>
+
+<div class="highlight">
+  <strong>Narrativa central:</strong> O Empresa Digital já existe e faz a entrada do processo. Nossa demo começa <em>onde o Empresa Digital termina</em> — no momento em que a licença é emitida e as condicionantes precisam ser cumpridas.
+</div>
+
+<div class="scene-card">
+  <div class="scene-label">Abertura · 2 min</div>
+  <h4>O gap que o Empresa Digital não resolve</h4>
+  <ul>
+    <li>Abre <code>parauapebas.desenvolvecidade.com.br</code> — "esse sistema já existe, vocês já usam"</li>
+    <li>Mostra que não há nenhuma tela de condicionantes, alertas ou fiscalização</li>
+    <li>"A licença sai daqui, vai para uma planilha — e ninguém sabe o que acontece depois"</li>
+    <li>Abre o SEMMA-PA: <strong>"é aqui que começa o nosso sistema"</strong></li>
+  </ul>
+</div>
+
+<div class="scene-card">
+  <div class="scene-label">Cena 1 · 3 min</div>
+  <h4>Registro da Licença Emitida + Vistoria</h4>
+  <div class="login-tag">tecnico@semma.pa.gov.br</div>
+  <ul>
+    <li>Processo <strong>SEMMA-2026-0042</strong> já consta no sistema (seed) — Mineração Xingu S.A., LO aprovada</li>
+    <li>Abre a ficha: documentos, parecer técnico, laudo da vistoria de campo com fotos e GPS</li>
+    <li>PDF da LO gerado: cabeçalho SEMMA, nº 0042/2026, validade 2 anos, QR code</li>
+  </ul>
+  <div class="impact">💬 "Todo o histórico da licença num lugar só — processo, vistoria, documento oficial"</div>
+</div>
+
+<div class="scene-card" style="border: 2px solid #16a34a;">
+  <div class="scene-label">Cena 2 · 6 min — FOCO PRINCIPAL</div>
+  <h4>Cadastro e Monitoramento de Condicionantes</h4>
+  <div class="login-tag">tecnico@semma.pa.gov.br</div>
+  <ul>
+    <li>Aba "Condicionantes" → cadastra 3 condicionantes da LO:
+      <ul>
+        <li>PGRSS — Plano de Gerenciamento de Resíduos (prazo: 30 dias)</li>
+        <li>Recuperação de APP (prazo: 90 dias)</li>
+        <li>Relatório trimestral de monitoramento de efluentes</li>
+      </ul>
+    </li>
+    <li>Timeline visual: barra de progresso por prazo, semáforo de status</li>
+    <li>Alertas automáticos em 3 marcos: <strong>15d → 7d → 1d</strong> antes do vencimento (1 disparo por marco)</li>
+    <li>Fora dos marcos: cron roda diariamente só para atualizar o semáforo visual do dashboard</li>
+    <li>Terminal: <code>curl -X POST localhost:3001/api/cron/trigger</code> (simula o marco de "15 dias antes")</li>
+    <li>Mailtrap abre ao vivo → e-mail "⚠️ Condicionante vence em 15 dias — PGRSS · SEMMA-2026-0042"</li>
+    <li>Push notification aparece no browser do técnico</li>
+  </ul>
+  <div class="impact">💬 "O sistema avisa nos momentos certos: 30, 15 e 7 dias antes do vencimento — sem spam, sem esquecimento"</div>
+</div>
+
+<div class="scene-card" style="border: 2px solid #dc2626;">
+  <div class="scene-label">Cena 3 · 7 min — CLÍMAX DA DEMO</div>
+  <h4>Escalada Automática + Ficha do Contribuinte</h4>
+  <div class="login-tag">gestor@semma.pa.gov.br → fiscal@semma.pa.gov.br</div>
+  <ul>
+    <li>Condicionante "Descarte de Resíduos Sólidos" → marca como <strong>Descumprida</strong></li>
+    <li>Ao salvar: processo muda automaticamente para status <strong>Fiscalização</strong></li>
+    <li>Toast: "Fiscal João Silva notificado por e-mail e push"</li>
+    <li>Troca para o e-mail do fiscal no Mailtrap: notificação com dados do processo, empresa e condicionante infringida</li>
+    <li>Fiscal abre o sistema → processo aparece na fila de fiscalização</li>
+    <li><strong>Ficha do Contribuinte:</strong> fiscal busca o CNPJ da empresa e vê tudo consolidado:
+      <ul>
+        <li>Dados cadastrais + status financeiro (Devedor / Regular) + débito total</li>
+        <li>Histórico de Autos de Infração: número, data, tipo, gravidade, valor, defesa, SEI</li>
+        <li>Todas as licenças ambientais: tipo, fase, status, emissão, vencimento</li>
+      </ul>
+    </li>
+    <li>Com o histórico na tela, fiscal preenche novo Auto de Infração:
+      <ul>
+        <li>Tipo de infração + gravidade → sistema sugere valor da multa automaticamente</li>
+        <li>Fiscal confirma ou ajusta o valor → salva o auto AI-2026-XXXX</li>
+        <li>Débito total da empresa atualiza na Ficha do Contribuinte em tempo real</li>
+      </ul>
+    </li>
+  </ul>
+  <div class="impact">💬 "O fiscal vê que essa empresa já deve R$ 182.340 em multas anteriores, e ainda está com licença vencida — tudo na mesma tela"</div>
+</div>
+
+<div class="scene-card">
+  <div class="scene-label">Cena 4 · 4 min</div>
+  <h4>Dashboard de Gestão — Visão do Secretário</h4>
+  <div class="login-tag">gestor@semma.pa.gov.br</div>
+  <ul>
+    <li>Cards: <strong>87 licenças ativas</strong> | <strong>12 condicionantes vencendo</strong> | <strong>5 em fiscalização</strong> | <strong>R$ 312.500 em multas no ano</strong></li>
+    <li>Lista de condicionantes críticas: empresa, prazo restante, responsável</li>
+    <li>Gráfico de conformidade por tipo de licença</li>
+  </ul>
+  <div class="impact">💬 "O secretário vê em 10 segundos o que antes levava uma semana para levantar em planilha"</div>
+</div>
+
+<div class="scene-card">
+  <div class="scene-label">Cena 5 · 3 min</div>
+  <h4>Relatório para Órgãos Externos</h4>
+  <div class="login-tag">admin@semma.pa.gov.br</div>
+  <ul>
+    <li>Filtra Jan–Mar 2026 → tabela: processos, condicionantes cumpridas/descumpridas, autos</li>
+    <li>Exporta XLSX → abre planilha ao vivo</li>
+  </ul>
+  <div class="impact">💬 "Esse arquivo vai direto para o Ministério Público, SEMAS-PA ou auditoria — sem montar nada na mão"</div>
+</div>
+
+<!-- ESTRUTURA -->
+<h2>8. Estrutura do Projeto</h2>
+<pre>
+semma-pa/
+├── apps/
+│   ├── api/                    # NestJS Backend
+│   │   ├── src/
+│   │   │   ├── auth/           # JWT + roles
+│   │   │   ├── processos/      # CRUD + máquina de estados
+│   │   │   ├── documentos/     # upload Multer
+│   │   │   ├── analise/        # checklist + parecer
+│   │   │   ├── vistoria/       # fotos + GPS + sync
+│   │   │   ├── licencas/       # geração PDF
+│   │   │   ├── condicionantes/ # prazos + status
+│   │   │   ├── fiscalizacao/   # ocorrências + auto de infração
+│   │   │   ├── notificacoes/   # email + push + Bull queues
+│   │   │   └── relatorios/     # XLSX + filtros
+│   │   └── prisma/
+│   │       └── schema.prisma
+│   └── web/                    # Next.js 14
+│       └── app/
+│           ├── (auth)/login/
+│           ├── dashboard/
+│           ├── processos/
+│           ├── vistorias/
+│           ├── fiscalizacao/
+│           └── relatorios/
+├── docker-compose.yml
+├── seed.ts                     # dados de demo realistas
+└── package.json
+</pre>
+
+<!-- SCHEMA -->
+<h2>9. Entidades Principais (Prisma Schema)</h2>
+<pre>
+model Empresa {
+  id           String   @id @default(cuid())
+  razaoSocial  String
+  cnpj         String   @unique
+  endereco     String
+  email        String?
+  telefone     String?
+  // débito calculado em runtime (soma dos autos em aberto)
+  processos    Processo[]
+  autos        AutoInfracao[]
+}
+
+model Processo {
+  id              String   @id @default(cuid())
+  numeroProtocolo String   @unique   // SEMMA-2026-XXXX
+  tipo            String             // LP | LI | LO | LAR | ASV
+  status          StatusProcesso
+  empresa         Empresa  @relation(fields: [empresaId], references: [id])
+  empresaId       String
+  condicionantes  Condicionante[]
+  vistorias       Vistoria[]
+  licencas        Licenca[]
+  autos           AutoInfracao[]
+  createdAt       DateTime @default(now())
+}
+
+model Condicionante {
+  id        String              @id @default(cuid())
+  descricao String
+  prazo     DateTime
+  status    StatusCondicionante  // pendente | cumprida | vencida | descumprida
+  // alertas por marco (15d/7d/1d) controlados por diasRestantes no cron — sem flag
+  processo  Processo @relation(fields: [processoId], references: [id])
+  processoId String
+}
+
+model Vistoria {
+  id         String   @id @default(cuid())
+  fotos      String[]
+  laudo      String
+  latitude   Float?
+  longitude  Float?
+  processo   Processo @relation(fields: [processoId], references: [id])
+  processoId String
+  criadoEm   DateTime @default(now())
+}
+
+model Licenca {
+  id         String   @id @default(cuid())
+  tipo       String   // LP | LI | LO | LAR | ASV
+  numero     String   @unique
+  emissao    DateTime
+  vencimento DateTime
+  pdfUrl     String?
+  processo   Processo @relation(fields: [processoId], references: [id])
+  processoId String
+}
+
+model AutoInfracao {
+  id           String   @id @default(cuid())
+  numero       String   @unique          // AI-2026-XXXX
+  tipoInfracao String
+  gravidade    Gravidade                 // leve | media | grave
+  descricao    String
+  valorMulta   Float
+  temDefesa    Boolean  @default(false)
+  temRecurso   Boolean  @default(false)
+  status       StatusAuto               // aberto | em_andamento | encerrado
+  empresa      Empresa  @relation(fields: [empresaId], references: [id])
+  empresaId    String
+  processo     Processo? @relation(fields: [processoId], references: [id])
+  processoId   String?                  // nulo se auto avulso de vistoria
+  criadoEm     DateTime @default(now())
+}
+
+enum Gravidade       { leve media grave }
+enum StatusAuto      { aberto em_andamento encerrado }
+enum StatusCondicionante { pendente cumprida vencida descumprida }
+enum StatusProcesso  { protocolo analise vistoria aprovacao monitoramento fiscalizacao encerrado }
+</pre>
+
+<h3>Tabela de Multas por Gravidade (referência para seed e formulário)</h3>
+<table>
+  <tr><th>Tipo de Infração</th><th>Leve</th><th>Média</th><th>Grave</th></tr>
+  <tr><td>Descarte irregular de resíduos</td><td>R$ 500</td><td>R$ 5.000</td><td>R$ 50.000</td></tr>
+  <tr><td>Supressão vegetal não autorizada</td><td>R$ 1.000</td><td>R$ 10.000</td><td>R$ 100.000</td></tr>
+  <tr><td>Funcionamento sem licença</td><td>R$ 800</td><td>R$ 8.000</td><td>R$ 50.000</td></tr>
+  <tr><td>Poluição hídrica</td><td>R$ 1.500</td><td>R$ 15.000</td><td>R$ 150.000</td></tr>
+  <tr><td>Queimada não autorizada</td><td>R$ 1.000</td><td>R$ 10.000</td><td>R$ 50.000</td></tr>
+  <tr><td>Descumprimento de condicionante</td><td>R$ 500</td><td>R$ 5.000</td><td>R$ 30.000</td></tr>
+</table>
+
+<!-- FASES -->
+<h2>10. Fases de Implementação</h2>
+<div class="phases">
+  <div class="phase-chip p1">
+    <div class="phase-num">Fase 1</div>
+    <div class="phase-title">Demo MVP</div>
+    <div class="phase-time">7 dias</div>
+    <p style="font-size:11px;margin-top:8px;color:#475569">Fluxo completo, alertas automáticos, escalada, PWA offline</p>
+  </div>
+  <div class="phase-chip p2">
+    <div class="phase-num">Fase 2</div>
+    <div class="phase-title">Expansão</div>
+    <div class="phase-time">3–4 meses</div>
+    <p style="font-size:11px;margin-top:8px;color:#475569">Todos os tipos de licença, Empresa Digital, assinatura digital GOV.BR, mapa Leaflet</p>
+  </div>
+  <div class="phase-chip p3">
+    <div class="phase-num">Fase 3</div>
+    <div class="phase-title">Consolidação</div>
+    <div class="phase-time">6+ meses</div>
+    <p style="font-size:11px;margin-top:8px;color:#475569">SISLAM XML, OCR documentos físicos, portal do cidadão, BI avançado</p>
+  </div>
+</div>
+
+<!-- VERIFICAÇÃO -->
+<h2>11. Como Rodar a Demo</h2>
+<pre>
+# 1. Sobe infraestrutura
+docker-compose up -d
+
+# 2. Aplica schema e popula dados de demo
+cd apps/api
+npx prisma migrate dev
+npx ts-node seed.ts
+
+# 3. Sobe o backend
+npm run start:dev          # porta 3001
+
+# 4. Sobe o frontend
+cd ../web && npm run dev   # porta 3000
+
+# 5. Acessa no browser
+open http://localhost:3000
+
+# 6. Dispara verificação de condicionantes manualmente (para demo)
+curl -X POST http://localhost:3001/api/cron/trigger
+
+# 7. Testa PWA offline (campo)
+# Chrome DevTools → Network → Offline → acessa /campo
+</pre>
+
+<div style="margin-top:48px; padding-top:16px; border-top:1px solid #e2e8f0; font-size:11px; color:#94a3b8; text-align:center;">
+  Documento gerado em Março 2026 · SEMMA Parauapebas · Plano de Implementação Sistema de Gestão Ambiental
+</div>
+
+</body>
+</html>
